@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growbiz - Scaling Partner untuk UMKM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            neutral: {
+              50: '#fafafa',
+              100: '#f5f5f5',
+              200: '#e5e5e5',
+              300: '#d4d4d4',
+              400: '#a3a3a3',
+              500: '#737373',
+              600: '#525252',
+              700: '#404040',
+              800: '#262626',
+              900: '#171717',
+              950: '#0a0a0a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #171717;
+      --muted: #525252;
+      --accent: #171717;
+      --card: #fafafa;
+      --border: #e5e5e5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--fg);
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Video Placeholder Animation */
+    .video-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(23,23,23,0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .play-btn {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    /* Button Styles */
+    .btn-primary {
+      background-color: #171717;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(23,23,23,0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Card Hover */
+    .insight-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .insight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    /* Progress Bar Animation */
+    .progress-fill {
+      animation: progressGrow 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform-origin: left;
+    }
+
+    @keyframes progressGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* Floating Elements */
+    .float-element {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Testimonial Slider */
+    .testimonial-track {
+      display: flex;
+      animation: scroll 30s linear infinite;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .testimonial-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Strikethrough */
+    .strike-anim {
+      position: relative;
+    }
+
+    .strike-anim::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 100%;
+      height: 3px;
+      background: #ef4444;
+      transform: rotate(-5deg);
+      animation: strikeIn 0.5s ease forwards;
+    }
+
+    @keyframes strikeIn {
+      from { transform: rotate(-5deg) scaleX(0); }
+      to { transform: rotate(-5deg) scaleX(1); }
+    }
+
+    /* Focus States */
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #171717;
+      outline-offset: 2px;
+    }
+
+    /* Gradient Divider */
+    .gradient-line {
+      background: linear-gradient(90deg, transparent, #d4d4d4, transparent);
+      height: 1px;
+    }
+
+    /* Pattern Background */
+    .pattern-bg {
+      background-image: radial-gradient(circle at 1px 1px, #e5e5e5 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- HERO SECTION - VSL -->
+  <section class="w-full py-12 px-4 bg-white">
+    <div class="max-w-2xl mx-auto text-center">
+      <!-- Headline Hook -->
+      <div class="reveal">
+        <p class="text-sm font-medium tracking-widest uppercase text-neutral-500 mb-4">
+          Untuk Business Owner yang Omsetnya Stuck
+        </p>
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 leading-tight mb-6">
+          Omset Ratusan Juta, Tapi Rasanya<br class="hidden sm:block">
+          <span class="text-neutral-400">Susah Banget Tembus 1 Miliar?</span>
+        </h1>
+        <p class="text-lg text-neutral-600 mb-8 max-w-xl mx-auto">
+          Bukan masalah kerja keras. Bukan masalah produk. Tapi sistem growth-nya yang belum clear.
+        </p>
+      </div>
+
+      <!-- Video Placeholder -->
+      <div class="reveal" style="transition-delay: 0.1s;">
+        <div class="video-wrapper rounded-2xl bg-neutral-900 aspect-video mb-8 relative cursor-pointer group" id="videoPlaceholder" role="button" aria-label="Putar Video" tabindex="0">
+          <img src="https://placehold.co/800x450/171717/262626?text=VSL+Placeholder" alt="Video thumbnail" class="w-full h-full object-cover rounded-2xl opacity-80">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="play-btn w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl">
+              <svg class="w-8 h-8 text-neutral-900 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="absolute bottom-4 left-4 bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5 text-white text-sm">
+            3:45
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal" style="transition-delay: 0.2s;">
+        <a href="#konsultasi" class="btn-primary inline-block px-8 py-4 rounded-xl text-lg font-semibold w-full sm:w-auto">
+          Konsultasi Gratis Sekarang
+        </a>
+        <p class="text-sm text-neutral-500 mt-3">
+          Tanpa komitmen. Tanpa biaya awal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEREST SECTION - Problem Agitation -->
+  <section class="w-full py-16 px-4 bg-neutral-50 pattern-bg">
+    <div class="max-w-2xl mx-auto">
+      <div class="reveal">
+        <p class="text-sm font-medium tracking-widest uppercase text-neutral-500 mb-3">
+          Kenapa Bisnis Anda Stuck?
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900 mb-8">
+          5 Tanda Anda Butuh Sistem Growth yang Lebih Jelas
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Problem 1 -->
+        <div class="reveal insight-card bg-white rounded-xl p-5 border border-neutral-200" style="transition-delay: 0.1s;">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-neutral-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-1">Omset Stuck di Level Tertentu</h3>
+              <p class="text-neutral-600 text-sm">Sudah ratusan juta per bulan, tapi susah banget naik ke level berikutnya. Kayak ada plafon yang nahan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem 2 -->
+        <div class="reveal insight-card bg-white rounded-xl p-5 border border-neutral-200" style="transition-delay: 0.15s;">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-neutral-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-1">Profit Makin Tipis</h3>
+              <p class="text-neutral-600 text-sm">Revenue ada, tapi margin ke-press karena biaya ads naik, diskon terus, dan kompetisi makin ketat.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem 3 -->
+        <div class="reveal insight-card bg-white rounded-xl p-5 border border-neutral-200" style="transition-delay: 0.2s;">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-neutral-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-1">Bingung Next Strategic Move</h3>
+              <p class="text-neutral-600 text-sm">Scale ads? Tambah produk? Naik harga? Masuk marketplace baru? Semua kelihatannya penting.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem 4 -->
+        <div class="reveal insight-card bg-white rounded-xl p-5 border border-neutral-200" style="transition-delay: 0.25s;">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-neutral-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-1">Takut Scaling Jadi Boncos</h3>
+              <p class="text-neutral-600 text-sm">Naikin budget = resiko cashflow dan stok. Salah langkah bisa rugi besar. Mending aman dahulu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem 5 -->
+        <div class="reveal insight-card bg-white rounded-xl p-5 border border-neutral-200" style="transition-delay: 0.3s;">
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 bg-neutral-100 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-neutral-900 mb-1">Belum Punya Roadmap Growth</h3>
+              <p class="text-neutral-600 text-sm">Semua masih trial-error. Owner harus mikir semuanya, belum ada sistem yang bisa jalan tanpa Anda.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal mt-8 text-center" style="transition-delay: 0.35s;">
+        <p class="text-neutral-600 mb-4">
+          Kalau Anda mengalami minimal 2 dari 5 tanda di atas...
+        </p>
+        <p class="font-semibold text-neutral-900">
+          Bukan masalah kemampuan Anda. Tapi sistemnya yang perlu di-fix.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIRE SECTION - Solution -->
+  <section class="w-full py-16 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <div class="reveal text-center mb-12">
+        <p class="text-sm font-medium tracking-widest uppercase text-neutral-500 mb-3">
+          Solusi untuk Anda
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
+          Growbiz: Scaling Partner untuk UMKM
+        </h2>
+        <p class="text-neutral-600 max-w-lg mx-auto">
+          Kami membantu business owner menemukan bottleneck, membangun sistem growth, dan scaling dengan lebih terukur.
+        </p>
+      </div>
+
+      <!-- What You Get -->
+      <div class="reveal bg-neutral-50 rounded-2xl p-6 sm:p-8 border border-neutral-200 mb-8">
+        <h3 class="font-display text-xl font-bold text-neutral-900 mb-6 text-center">
+          Apa yang Anda Dapatkan
+        </h3>
+        
+        <div class="space-y-5">
+          <div class="flex gap-4 items-start">
+            <div class="flex-shrink-0 w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+              1
+            </div>
+            <div>
+              <h4 class="font-semibold text-neutral-900">Growth Audit & Diagnosis</h4>
+              <p class="text-neutral-600 text-sm">Kami analisis funnel bisnis Anda dari A-Z. Temukan di mana kebocoran dan bottleneck-nya.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start">
+            <div class="flex-shrink-0 w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+              2
+            </div>
+            <div>
+              <h4 class="font-semibold text-neutral-900">Strategic Roadmap 90 Hari</h4>
+              <p class="text-neutral-600 text-sm">Rencana action plan yang jelas. Prioritas apa dulu, apa nanti. Tidak lagi trial-error.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start">
+            <div class="flex-shrink-0 w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+              3
+            </div>
+            <div>
+              <h4 class="font-semibold text-neutral-900">Weekly Strategy Call</h4>
+              <p class="text-neutral-600 text-sm">Diskusi mingguan dengan tim kami untuk review progress dan adjust strategi.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-4 items-start">
+            <div class="flex-shrink-0 w-8 h-8 bg-neutral-900 rounded-full flex items-center justify-center text-white text-sm font-semibold">
+              4
+            </div>
+            <div>
+              <h4 class="font-semibold text-neutral-900">Hands-on Implementation Support</h4>
+              <p class="text-neutral-600 text-sm">Bukan cuma konsultasi doang. Kami bantu implementasi langsung di lapangan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal text-center" style="transition-delay: 0.1s;">
+        <a href="#konsultasi" class="btn-primary inline-block px-8 py-4 rounded-xl text-lg font-semibold w-full sm:w-auto">
+          Konsultasi Gratis Sekarang
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="w-full py-12 px-4 bg-neutral-900 text-white">
+    <div class="max-w-2xl mx-auto text-center">
+      <div class="reveal">
+        <p class="text-sm font-medium tracking-widest uppercase text-neutral-400 mb-6">
+          Dipercaya Business Owner dari Berbagai Industri
+        </p>
+      </div>
+      
+      <div class="reveal flex flex-wrap justify-center gap-8 sm:gap-12 items-center opacity-70" style="transition-delay: 0.1s;">
+        <div class="text-center">
+          <p class="font-display text-3xl font-bold">50+</p>
+          <p class="text-sm text-neutral-400">Klien Aktif</p>
+        </div>
+        <div class="w-px h-12 bg-neutral-700 hidden sm:block"></div>
+        <div class="text-center">
+          <p class="font-display text-3xl font-bold">12</p>
+          <p class="text-sm text-neutral-400">Industri Berbeda</p>
+        </div>
+        <div class="w-px h-12 bg-neutral-700 hidden sm:block"></div>
+        <div class="text-center">
+          <p class="font-display text-3xl font-bold">3+</p>
+          <p class="text-sm text-neutral-400">Tahun Pengalaman</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL SECTION -->
+  <section class="w-full py-16 px-4 bg-neutral-50 overflow-hidden">
+    <div class="max-w-2xl mx-auto">
+      <div class="reveal text-center mb-10">
+        <p class="text-sm font-medium tracking-widest uppercase text-neutral-500 mb-3">
+          Apa Kata Mereka
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900">
+          Cerita dari Business Owner Lain
+        </h2>
+      </div>
+
+      <!-- Testimonial Cards -->
+      <div class="reveal space-y-4" style="transition-delay: 0.1s;">
+        <div class="bg-white rounded-xl p-6 border border-neutral-200">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-neutral-200 rounded-full overflow-hidden">
+              <img src="https://placehold.co/100x100/171717/ffffff?text=AR" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900">Andi Rahmawan</p>
+              <p class="text-sm text-neutral-500">Owner Fashion Brand</p>
+            </div>
+          </div>
+          <p class="text-neutral-600 leading-relaxed">
+            "Sebelumnya omset stuck di 300-400juta per bulan. Setelah 4 bulan sama Growbiz, kami konsisten tembus 800juta+. Yang paling terasa sih clarity-nya. Sekarang tau mau ngapain aja tiap bulan."
+          </p>
+          <div class="flex gap-1 mt-4">
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 border border-neutral-200">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-neutral-200 rounded-full overflow-hidden">
+              <img src="https://placehold.co/100x100/171717/ffffff?text=SW" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900">Sinta Wijaya</p>
+              <p class="text-sm text-neutral-500">Owner Skincare Brand</p>
+            </div>
+          </div>
+          <p class="text-neutral-600 leading-relaxed">
+            "Dulu saya mikir masalahnya di ads doang. Ternyata setelah diaudit, bottleneck-nya ada di fulfillment dan customer service. Growbiz bantu fix dari hulu ke hilir. ROAS naik dari 2.5 jadi 4.2 dalam 3 bulan."
+          </p>
+          <div class="flex gap-1 mt-4">
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 border border-neutral-200">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 bg-neutral-200 rounded-full overflow-hidden">
+              <img src="https://placehold.co/100x100/171717/ffffff?text=BP" alt="Avatar" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-semibold text-neutral-900">Budi Pratama</p>
+              <p class="text-sm text-neutral-500">Owner F&B Brand</p>
+            </div>
+          </div>
+          <p class="text-neutral-600 leading-relaxed">
+            "Awalnya ragu karena udah punya tim in-house. Tapi setelah konsultasi, baru sadar kalau tim saya kurang strategic direction. Sekarang tim bisa jalan lebih terarah dengan roadmap dari Growbiz."
+          </p>
+          <div class="flex gap-1 mt-4">
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJECTION HANDLING -->
+  <section class="w-full py-16 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <div class="reveal text-center mb-10">
+        <p class="text-sm font-medium tracking-widest uppercase text-neutral-500 mb-3">
+          Pertanyaan yang Sering Muncul
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900">
+          Mungkin Ini yang Sedang Anda Pikirkan
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ Item 1 -->
+        <div class="reveal faq-item border border-neutral-200 rounded-xl overflow-hidden" style="transition-delay: 0.1s;">
+          <button class="faq-toggle w-full text-left p-5 bg-white hover:bg-neutral-50 transition-colors flex justify-between items-center gap-4" aria-expanded="false">
+            <span class="font-semibold text-neutral-900">"Agency sebelumnya juga bilang bisa bantu, tapi hasilnya nihil."</span>
+            <svg class="w-5 h-5 text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-neutral-600 leading-relaxed">
+              Kami paham trust issue-nya. Makanya kami ga janjiin hasil muluk-muluk di depan. Yang kami tawarkan adalah proses yang jelas: audit dulu, baru kita bahas apa yang bisa di-fix. Kalau setelah audit kami rasa ga ada yang bisa kami bantu, kami bilang langsung. Konsultasi awal gratis kok, ga ada risiko apapun.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="reveal faq-item border border-neutral-200 rounded-xl overflow-hidden" style="transition-delay: 0.15s;">
+          <button class="faq-toggle w-full text-left p-5 bg-white hover:bg-neutral-50 transition-colors flex justify-between items-center gap-4" aria-expanded="false">
+            <span class="font-semibold text-neutral-900">"Saya udah punya tim in-house, mungkin ga butuh agency lagi."</span>
+            <svg class="w-5 h-5 text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-neutral-600 leading-relaxed">
+              Bagus kalau udah ada tim! Tapi seringnya, tim in-house bagus di eksekusi teknis tapi kurang strategic direction. Peran kami bukan ngambil alih kerjaan tim Anda, tapi kasih roadmap dan strategic input supaya tim bisa kerja lebih efektif. Think of it seperti external advisor, bukan replacement.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="reveal faq-item border border-neutral-200 rounded-xl overflow-hidden" style="transition-delay: 0.2s;">
+          <button class="faq-toggle w-full text-left p-5 bg-white hover:bg-neutral-50 transition-colors flex justify-between items-center gap-4" aria-expanded="false">
+            <span class="font-semibold text-neutral-900">"Lagi ga mau keluar biaya besar dulu sebelum ada hasil."</span>
+            <svg class="w-5 h-5 text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-neutral-600 leading-relaxed">
+              Masuk akal banget. Makanya kami mulai dari konsultasi gratis. Anda bisa lihat gimana cara kami kerja dan apakah approach kami cocok sama bisnis Anda. Baru setelah itu kalau ada match, kita bahas engagement yang lebih dalam. No pressure, no hard selling.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="reveal faq-item border border-neutral-200 rounded-xl overflow-hidden" style="transition-delay: 0.25s;">
+          <button class="faq-toggle w-full text-left p-5 bg-white hover:bg-neutral-50 transition-colors flex justify-between items-center gap-4" aria-expanded="false">
+            <span class="font-semibold text-neutral-900">"Ads saya lagi turun karena market lagi jelek."</span>
+            <svg class="w-5 h-5 text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-neutral-600 leading-relaxed">
+              Market memang berpengaruh, tapi bukan satu-satunya faktor. Banyak klien kami yang justru naik di saat market lagi turun karena mereka tau gimana caranya adapt. Kadang masalahnya bukan di market, tapi di gimana kita respond market yang berubah. Ini yang bisa kita explore bareng di konsultasi.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 5 -->
+        <div class="reveal faq-item border border-neutral-200 rounded-xl overflow-hidden" style="transition-delay: 0.3s;">
+          <button class="faq-toggle w-full text-left p-5 bg-white hover:bg-neutral-50 transition-colors flex justify-between items-center gap-4" aria-expanded="false">
+            <span class="font-semibold text-neutral-900">"Gimana kalau setelah ikut, omset ga naik juga?"</span>
+            <svg class="w-5 h-5 text-neutral-400 flex-shrink-0 faq-icon transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div class="faq-content hidden px-5 pb-5">
+            <p class="text-neutral-600 leading-relaxed">
+              Ini pertanyaan yang fair. Kami ga bisa janjiin angka spesifik karena banyak faktor yang diluar kontrol kita. Tapi yang kami janjiin: proses yang terstruktur, analisis yang mendalam, dan strategic direction yang jelas. Dari pengalaman, klien yang ikut proses dengan baik rata-rata melihat improvement dalam 3-6 bulan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVICTION - Guarantee -->
+  <section class="w-full py-16 px-4 bg-neutral-50">
+    <div class="max-w-2xl mx-auto">
+      <div class="reveal bg-white rounded-2xl p-6 sm:p-8 border border-neutral-200 text-center">
+        <div class="w-16 h-16 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8 text-neutral-700" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-neutral-900 mb-3">
+          Konsultasi Gratis, Tanpa Komitmen
+        </h3>
+        <p class="text-neutral-600 max-w-md mx-auto mb-6">
+          Kami tidak percaya pada hard-selling. Konsultasi awal adalah kesempatan Anda untuk melihat apakah approach kami cocok dengan kebutuhan bisnis Anda.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 text-sm text-neutral-500">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Tanpa biaya</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Tanpa tekanan</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Durasi 30 menit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING & SCARCITY -->
+  <section id="konsultasi" class="w-full py-16 px-4 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <div class="reveal text-center mb-10">
+        <p class="text-sm font-medium tracking-widest uppercase text-neutral-500 mb-3">
+          Investasi untuk Growth Bisnis Anda
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900">
+          Mulai dengan Konsultasi Gratis
+        </h2>
+      </div>
+
+      <!-- Pricing Card -->
+      <div class="reveal bg-neutral-900 rounded-2xl p-6 sm:p-8 text-white" style="transition-delay: 0.1s;">
+        <!-- Scarcity Badge -->
+        <div class="flex items-center justify-between mb-6">
+          <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5 text-sm">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+            <span>Sisa Slot Bulan Ini: <strong id="slotCount">7</strong></span>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="text-center mb-8">
+          <p class="text-neutral-400 text-sm mb-2">Engagement 3 Bulan</p>
+          <div class="flex items-center justify-center gap-3 mb-2">
+            <span class="text-neutral-500 line-through text-xl strike-anim">Rp 25.000.000</span>
+          </div>
+          <div class="font-display text-4xl sm:text-5xl font-bold">
+            Rp 10.000.000
+          </div>
+          <p class="text-neutral-400 text-sm mt-2">atau cicilan 3x tanpa bunga</p>
+        </div>
+
+        <!-- What's Included -->
+        <div class="space-y-3 mb-8">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Growth Audit & Diagnosis</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Strategic Roadmap 90 Hari</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Weekly Strategy Call (12x)</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Hands-on Implementation Support</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Direct Access via WhatsApp</span>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="#" class="block w-full bg-white text-neutral-900 text-center py-4 rounded-xl text-lg font-semibold hover:bg-neutral-100 transition-colors" style="text-decoration: none !important; color: #171717 !important;">
+          Konsultasi Gratis Sekarang
+        </a>
+        
+        <!-- Trust Micro-copy -->
+        <div class="flex items-center justify-center gap-4 mt-4 text-sm text-neutral-400">
+          <div class="flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span>Secure</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>50+ klien aktif</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary CTA -->
+      <div class="reveal mt-6 text-center" style="transition-delay: 0.2s;">
+        <p class="text-neutral-500 text-sm mb-3">
+          Masih punya pertanyaan? Chat langsung via WhatsApp
+        </p>
+        <a href="#" class="inline-flex items-center gap-2 text-neutral-900 font-semibold hover:text-neutral-600 transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>Chat via WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING SECTION -->
+  <section class="w-full py-16 px-4 bg-neutral-50">
+    <div class="max-w-2xl mx-auto text-center">
+      <div class="reveal">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-neutral-900 mb-4">
+          Bisnis Anda Siap Naik Level?
+        </h2>
+        <p class="text-neutral-600 max-w-md mx-auto mb-8">
+          Konsultasi gratis adalah langkah pertama untuk menemukan bottleneck dan membangun roadmap growth yang jelas.
+        </p>
+        <a href="#konsultasi" class="btn-primary inline-block px-8 py-4 rounded-xl text-lg font-semibold w-full sm:w-auto">
+          Ya, Saya Mau Konsultasi Gratis
+        </a>
+        <p class="text-sm text-neutral-500 mt-3">
+          Tanpa komitmen. Tanpa biaya awal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COPYRIGHT -->
+  <div class="w-full py-6 px-4 bg-white border-t border-neutral-200">
+    <p class="text-center text-sm text-neutral-400">
+      2024 Growbiz. All rights reserved.
+    </p>
+  </div>
+
+  <script>
+    // Initialize variables first
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    // Scroll Reveal Animation
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      
+      if (prefersReducedMotion) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -50px 0px',
+        threshold: 0.1
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+      
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    // FAQ Accordion
+    function initFAQ() {
+      const faqToggles = document.querySelectorAll('.faq-toggle');
+      
+      faqToggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          const content = this.nextElementSibling;
+          const icon = this.querySelector('.faq-icon');
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          
+          // Close all other FAQs
+          document.querySelectorAll('.faq-toggle').forEach(otherToggle => {
+            if (otherToggle !== this) {
+              otherToggle.setAttribute('aria-expanded', 'false');
+              otherToggle.nextElementSibling.classList.add('hidden');
+              otherToggle.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+            }
+          });
+          
+          // Toggle current
+          this.setAttribute('aria-expanded', !isExpanded);
+          content.classList.toggle('hidden');
+          icon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+        
+        // Keyboard support
+        toggle.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            this.click();
+          }
+        });
+      });
+    }
+
+    // Video Placeholder Click
+    function initVideoPlaceholder() {
+      const videoPlaceholder = document.getElementById('videoPlaceholder');
+      if (videoPlaceholder) {
+        const handleVideoClick = function() {
+          alert('Video akan diputar di sini. Ganti dengan embed video sebenarnya.');
+        };
+        
+        videoPlaceholder.addEventListener('click', handleVideoClick);
+        videoPlaceholder.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleVideoClick();
+          }
+        });
+      }
+    }
+
+    // Slot Counter Animation
+    function initSlotCounter() {
+      const slotCount = document.getElementById('slotCount');
+      if (slotCount && !prefersReducedMotion) {
+        let currentCount = 7;
+        
+        setInterval(() => {
+          // Simulate random decrease (for demo)
+          if (Math.random() > 0.95 && currentCount > 3) {
+            currentCount--;
+            slotCount.textContent = currentCount;
+            slotCount.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+              slotCount.style.transform = 'scale(1)';
+            }, 200);
+          }
+        }, 5000);
+      }
+    }
+
+    // Initialize all on DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+      initScrollReveal();
+      initFAQ();
+      initVideoPlaceholder();
+      initSlotCounter();
+    });
+  </script>
+</body>
+</html>
